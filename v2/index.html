@@ -307,17 +307,38 @@
         </div>
     </section>
 
-    <!-- SEO Content Section -->
-    <section id="seo-content" class="py-16 px-4 bg-stone-50">
+    <!-- SEO Content Section (Collapsible) -->
+    <section id="seo-content" class="py-8 px-4 bg-stone-50">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl font-bold mb-6 text-stone-800">Änderungsschneiderei in Speyer – Warum Moni's?</h2>
-            <div class="prose prose-stone max-w-none">
-                <p class="mb-4 text-stone-600">Als Ihre <strong>Änderungsschneiderei in Speyer</strong> biete ich seit über 40 Jahren professionelle Dienstleistungen rund um das Thema passgenaue Kleidung. Ob Sie Ihre <strong>Hosen in Speyer kürzen</strong> lassen möchten, einen <strong>Reißverschluss in Speyer reparieren</strong> müssen oder eine komplette <strong>Maßanfertigung in Speyer-Nord</strong> wünschen – bei Moni's im Efeuweg 16 sind Sie in den besten Händen.</p>
-                <p class="mb-4 text-stone-600">Meine Spezialität ist das <strong>Kunststopfen in Speyer</strong> – eine traditionelle Handwerkskunst, die beschädigte Lieblingsstücke rettet. Viele Kunden aus der ganzen Region Speyer vertrauen auf meine Erfahrung als <strong>Schneider in Speyer-Nord</strong>. Die persönliche Beratung und die schnelle, qualitativ hochwertige Ausführung machen den Unterschied.</p>
-                <p class="text-stone-600">Besuchen Sie mich in der <strong>Siedlung Efeuweg in Speyer</strong> und überzeugen Sie sich selbst von der Qualität meiner Arbeit. Ich freue mich darauf, auch Ihre Kleidungsstücke perfekt anzupassen!</p>
+            <button onclick="toggleSeoContent()" class="w-full flex items-center justify-between gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition group">
+                <span class="text-lg font-bold text-stone-800">Mehr über Änderungsschneiderei Speyer</span>
+                <span id="seo-toggle-icon" class="text-2xl text-[#7d5a50] group-hover:scale-110 transition">↓</span>
+            </button>
+            <div id="seo-content-body" class="hidden mt-4">
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4 text-stone-800">Änderungsschneiderei in Speyer – Warum Moni's?</h2>
+                    <div class="prose prose-stone max-w-none text-sm">
+                        <p class="mb-4 text-stone-600">Als Ihre <strong>Änderungsschneiderei in Speyer</strong> biete ich seit über 40 Jahren professionelle Dienstleistungen rund um das Thema passgenaue Kleidung. Ob Sie Ihre <strong>Hosen in Speyer kürzen</strong> lassen möchten, einen <strong>Reißverschluss in Speyer reparieren</strong> müssen oder eine komplette <strong>Maßanfertigung in Speyer-Nord</strong> wünschen – bei Moni's im Efeuweg 16 sind Sie in den besten Händen.</p>
+                        <p class="mb-4 text-stone-600">Meine Spezialität ist das <strong>Kunststopfen in Speyer</strong> – eine traditionelle Handwerkskunst, die beschädigte Lieblingsstücke rettet. Viele Kunden aus der ganzen Region Speyer vertrauen auf meine Erfahrung als <strong>Schneider in Speyer-Nord</strong>. Die persönliche Beratung und die schnelle, qualitativ hochwertige Ausführung machen den Unterschied.</p>
+                        <p class="text-stone-600">Besuchen Sie mich in der <strong>Siedlung Efeuweg in Speyer</strong> und überzeugen Sie sich selbst von der Qualität meiner Arbeit. Ich freue mich darauf, auch Ihre Kleidungsstücke perfekt anzupassen!</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
+    <script>
+        function toggleSeoContent() {
+            const content = document.getElementById('seo-content-body');
+            const icon = document.getElementById('seo-toggle-icon');
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.textContent = '↑';
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '↓';
+            }
+        }
+    </script>
 
     <!-- Reviews Section -->
     <section id="bewertungen" class="py-20 bg-[#f4ece4]">

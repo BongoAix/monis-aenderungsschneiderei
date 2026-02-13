@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monis Änderungsschneiderei | Speyer-Nord</title>
+    <meta name="description" content="Monis Änderungsschneiderei in Speyer-Nord. Professionelle Änderungen, Maßanfertigungen & Reparaturen. Über 40 Jahre Erfahrung. Efeuweg 16, 67346 Speyer. Tel: 06232 4611">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #7d5a50;
+            --accent-color: #d4a373;
+            --bg-cream: #faf7f2;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-cream);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .local-icon {
+            fill: var(--primary-color);
+            opacity: 0.15;
+            position: absolute;
+            z-index: 0;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #5d433b;
+            transform: translateY(-2px);
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="logo-svg w-full h-full fill-none">
+                        <path d="M20 70V30L50 55L80 30V70" stroke="#7d5a50" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                        <line x1="50" y1="20" x2="50" y2="85" stroke="#333" stroke-width="2" />
+                        <circle cx="50" cy="22" r="3" fill="#333" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-2xl font-bold serif text-[#7d5a50] leading-none block">Moni's</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 block">Änderungsschneiderei</span>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-wider text-stone-600">
+                <a href="#ueber" class="hover:text-[#d4a373]">Über Mich</a>
+                <a href="#ablauf" class="hover:text-[#d4a373]">Ablauf</a>
+                <a href="#leistungen" class="hover:text-[#d4a373]">Preise</a>
+                <a href="#kontakt" class="hover:text-[#d4a373]">Kontakt</a>
+            </div>
+            <a href="tel:062324611" class="text-sm font-semibold bg-stone-100 px-4 py-2 rounded-full hover:bg-stone-200 transition">Anrufen</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-24 px-4">
+        <svg class="local-icon top-10 -left-20 w-64 h-64" viewBox="0 0 24 24">
+            <path d="M12,2L4.5,20.29L5.21,21L12,18L18.79,21L19.5,20.29L12,2Z"/>
+        </svg>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="text-[#d4a373] font-semibold tracking-widest uppercase text-xs mb-4 block">Handwerk mit Tradition im Efeuweg</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-stone-800 leading-tight">
+                Kleidung, die wieder <br>
+                <span class="italic text-[#7d5a50]">richtig passt.</span>
+            </h1>
+            <p class="text-lg text-stone-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Willkommen bei Monika Sadaune. Ob Sturzschaden an der Lieblingsjeans oder das Festkleid für morgen – im Efeuweg 16 sorge ich für die perfekte Naht.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="tel:062324611" class="btn-primary px-8 py-4 rounded-lg font-semibold shadow-lg">Termin vereinbaren</a>
+                <div class="bg-red-50 border border-red-100 px-6 py-4 rounded-lg flex items-center gap-3">
+                    <span class="text-xl">⚡</span>
+                    <div class="text-left">
+                        <p class="text-xs font-bold text-red-800 uppercase tracking-tight">Express-Service</p>
+                        <p class="text-xs text-red-600">Hilfe bei Notfällen möglich!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Über Mich Section -->
+    <section id="ueber" class="py-20 bg-stone-100">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="aspect-[16/9] md:aspect-[4/3] bg-stone-200 rounded-2xl overflow-hidden shadow-2xl relative flex items-center justify-center bg-gradient-to-br from-[#7d5a50] to-[#5d433b]">
+                    <div class="text-center text-white p-8">
+                        <svg viewBox="0 0 100 100" class="w-32 h-32 mx-auto mb-4 opacity-80">
+                            <path d="M20 70V30L50 55L80 30V70" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <line x1="50" y1="20" x2="50" y2="85" stroke="white" stroke-width="2" />
+                            <circle cx="50" cy="22" r="3" fill="white" />
+                        </svg>
+                        <p class="text-2xl font-bold serif">Moni's Änderungsschneiderei</p>
+                        <p class="text-sm opacity-80 mt-2">Efeuweg 16 • Speyer-Nord</p>
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-xl max-w-[200px] z-20">
+                    <p class="text-sm italic text-stone-600">"In Speyer sagt man: Des passt wie ag'gosse!"</p>
+                    <div class="mt-2 flex justify-center text-2xl">🥨</div>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-4xl font-bold mb-6 text-stone-800 italic">Ein Leben für das Handwerk</h2>
+                <p class="text-stone-600 mb-6 leading-relaxed">
+                    Eigentlich bin ich schon im Ruhestand, aber die Liebe zum Nähen lässt mich nicht los. In meinem kleinen Atelier in der Siedlung widme ich mich jedem Kleidungsstück mit der Ruhe und Sorgfalt, die es verdient.
+                </p>
+                <div class="bg-white p-6 rounded-xl border-l-4 border-[#d4a373] mb-8 shadow-sm">
+                    <h4 class="font-bold text-stone-800 mb-2 italic">Passt nicht mehr?</h4>
+                    <p class="text-stone-600 text-sm">
+                        Egal ob ein paar Kilo zu oder abgenommen – kein Problem! Ich mache Ihre Lieblingsstücke größer oder kleiner. Auch wenn das neue Kleid im Laden nicht in Ihrer perfekten Größe verfügbar war: <strong>Ich mache es passend.</strong>
+                    </p>
+                </div>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center gap-3 text-stone-700">
+                        <span class="w-6 h-6 flex items-center justify-center bg-green-100 text-green-700 rounded-full text-sm">✓</span>
+                        Über 40 Jahre Erfahrung an der Nähmaschine
+                    </li>
+                    <li class="flex items-center gap-3 text-stone-700">
+                        <span class="w-6 h-6 flex items-center justify-center bg-green-100 text-green-700 rounded-full text-sm">✓</span>
+                        Persönliche Beratung ohne Zeitdruck
+                    </li>
+                    <li class="flex items-center gap-3 text-stone-700">
+                        <span class="w-6 h-6 flex items-center justify-center bg-green-100 text-green-700 rounded-full text-sm">✓</span>
+                        Echte Speyrer Herzlichkeit
+                    </li>
+                </ul>
+                <a href="tel:062324611" class="text-[#7d5a50] font-bold border-b-2 border-[#7d5a50] pb-1 hover:text-[#d4a373] hover:border-[#d4a373] transition">Jetzt direkt anrufen →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ablauf / So funktioniert's -->
+    <section id="ablauf" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">So einfach funktioniert's</h2>
+                <p class="text-stone-500">In drei Schritten zu Ihrem perfekt sitzenden Kleidungsstück.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="relative p-8 card">
+                    <span class="step-number text-[#7d5a50]">1</span>
+                    <h3 class="text-xl font-bold mb-4 mt-4">Anrufen & Termin</h3>
+                    <p class="text-stone-600 text-sm">Kurzer Anruf unter der 4611 genügt. Wir finden zeitnah einen Moment, in dem Sie vorbeikommen können.</p>
+                </div>
+                <div class="relative p-8 card border-t-4 border-[#d4a373]">
+                    <span class="step-number text-[#7d5a50]">2</span>
+                    <h3 class="text-xl font-bold mb-4 mt-4">Abstecken & Beraten</h3>
+                    <p class="text-stone-600 text-sm">Sie kommen im Efeuweg vorbei. Wir stecken alles direkt am Körper ab, damit es später wie angegossen sitzt.</p>
+                </div>
+                <div class="relative p-8 card">
+                    <span class="step-number text-[#7d5a50]">3</span>
+                    <h3 class="text-xl font-bold mb-4 mt-4">Abholen & Freuen</h3>
+                    <p class="text-stone-600 text-sm">Nach wenigen Tagen ist Ihr Stück fertig. Anprobieren, mitnehmen und wieder wohlfühlen!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vorher-Nachher Sektion -->
+    <section class="py-24 px-4 bg-stone-100 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6 serif italic text-[#7d5a50]">Kunststopfen & Reparatur</h2>
+                    <p class="text-stone-600 mb-8 leading-relaxed">
+                        Ein Riss im geliebten Pulli oder ein Loch im Sakko? Viele denken, das Kleidungsstück sei ruiniert. Mit professioneller Stopf- und Flickarbeit mache ich Schäden fast unsichtbar.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm">
+                            <span class="text-2xl">🧶</span>
+                            <span class="text-sm font-medium italic text-stone-700">Rettung für Strickwaren & feine Stoffe</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm">
+                            <span class="text-2xl">🔧</span>
+                            <span class="text-sm font-medium italic text-stone-700">Nachhaltigkeit durch hochwertige Reparatur</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-8 border-white bg-white">
+                        <div class="bg-gradient-to-br from-stone-300 to-stone-400 aspect-[4/3] flex items-center justify-center">
+                            <div class="text-center text-stone-600">
+                                <span class="text-6xl block mb-2">🪡</span>
+                                <p class="text-sm font-medium">Vorher-Nachher Beispiele</p>
+                                <p class="text-xs opacity-70">Gerne vor Ort zeigen</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -left-4 bg-[#7d5a50] text-white p-3 rounded-lg shadow-lg text-xs font-bold uppercase tracking-tighter">Echtes Handwerk</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leistungen & Preisbeispiele -->
+    <section id="leistungen" class="py-24 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Preisbeispiele</h2>
+                <p class="text-stone-500 italic">Qualität muss nicht teuer sein. Hier ein kleiner Auszug:</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 bg-white border border-stone-100 rounded-2xl text-center card">
+                    <p class="text-stone-400 uppercase text-[10px] font-bold tracking-widest mb-2">Hosen</p>
+                    <h3 class="font-bold mb-4">Kürzen</h3>
+                    <p class="text-2xl font-serif text-[#7d5a50]">ab 12 €</p>
+                </div>
+                <div class="p-6 bg-white border border-stone-100 rounded-2xl text-center card">
+                    <p class="text-stone-400 uppercase text-[10px] font-bold tracking-widest mb-2">Jeans</p>
+                    <h3 class="font-bold mb-4">Reißverschluss</h3>
+                    <p class="text-2xl font-serif text-[#7d5a50]">ab 15 €</p>
+                </div>
+                <div class="p-6 bg-white border border-stone-100 rounded-2xl text-center card">
+                    <p class="text-stone-400 uppercase text-[10px] font-bold tracking-widest mb-2">Anpassung</p>
+                    <h3 class="font-bold mb-4">Weite ändern</h3>
+                    <p class="text-2xl font-serif text-[#7d5a50]">ab 16 €</p>
+                </div>
+                <div class="p-6 bg-white border border-stone-100 rounded-2xl text-center border-2 border-[#d4a373] relative card">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#d4a373] text-white text-[8px] px-2 py-1 rounded-full font-bold uppercase">Spezialität</span>
+                    <p class="text-stone-400 uppercase text-[10px] font-bold tracking-widest mb-2">Reparatur</p>
+                    <h3 class="font-bold mb-4">Flicken & Stopfen</h3>
+                    <p class="text-2xl font-serif text-[#7d5a50]">ab 15 €</p>
+                </div>
+            </div>
+            <p class="text-center mt-12 text-xs text-stone-400">* Preise können je nach Aufwand und Material variieren.</p>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="bewertungen" class="py-20 bg-[#f4ece4]">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12">Stimmen aus der Siedlung</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="review-card p-6 card">
+                    <p class="text-stone-700 italic mb-4 leading-relaxed">
+                        "Der Reißverschluss an meiner Lederjacke war kaputt. Moni hat ihn schnell und günstig getauscht – wie neu!"
+                    </p>
+                    <p class="text-sm font-bold">Sarah M. aus Speyer-Nord</p>
+                </div>
+                <div class="review-card p-6 card">
+                    <p class="text-stone-700 italic mb-4 leading-relaxed">
+                        "Besonders toll: Wenn es mal brennt, hilft Moni auch ganz schnell. Echter Express-Service mit Herz."
+                    </p>
+                    <p class="text-sm font-bold">Thomas K.</p>
+                </div>
+                <div class="review-card p-6 card">
+                    <p class="text-stone-700 italic mb-4 leading-relaxed">
+                        "Meine neue Jacke war an den Ärmeln viel zu lang. Jetzt passt sie perfekt. Sehr ordentliche Arbeit!"
+                    </p>
+                    <p class="text-sm font-bold">Ute W.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="py-24 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-stone-900 text-white rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <div class="p-12 md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-8 serif italic text-[#d4a373]">Ich freue mich auf Sie</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-stone-400 uppercase text-xs tracking-widest mb-2">Adresse</h4>
+                            <p class="text-lg">Monika Sadaune<br>Efeuweg 16<br>67346 Speyer</p>
+                        </div>
+                        <div>
+                            <h4 class="text-stone-400 uppercase text-xs tracking-widest mb-2">Telefon</h4>
+                            <a href="tel:062324611" class="text-4xl font-bold text-white hover:text-[#d4a373] transition">06232 / 4611</a>
+                        </div>
+                        <div class="pt-4 border-t border-stone-800">
+                            <p class="text-sm text-stone-400 italic">"Am besten kurz anrufen, dann bin ich sicher für Sie da!"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 min-h-[400px] bg-stone-800 flex items-center justify-center p-8 text-center relative">
+                    <div class="z-10">
+                        <span class="text-4xl mb-4 block">📍</span>
+                        <p class="text-stone-300 mb-6">Mitten in Speyer-Nord</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Efeuweg+16+67346+Speyer" target="_blank" class="bg-white text-stone-900 px-8 py-3 rounded-full font-bold hover:bg-[#d4a373] hover:text-white transition inline-block">Route in Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-bold serif text-[#7d5a50]">Moni's</span>
+                <span class="text-[10px] uppercase tracking-widest text-stone-500">Änderungsschneiderei</span>
+            </div>
+            <div class="text-stone-400 text-xs">
+                Efeuweg 16, Speyer-Nord &bull; Tel: 06232 4611
+            </div>
+            <div class="flex gap-6 text-xs uppercase tracking-widest text-stone-500">
+                <button onclick="openModal('impressumModal')" class="hover:text-stone-800 transition">Impressum</button>
+                <button onclick="openModal('datenschutzModal')" class="hover:text-stone-800 transition">Datenschutz</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Impressum Modal -->
+    <div id="impressumModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold serif">Impressum</h2>
+                <button onclick="closeModal('impressumModal')" class="text-3xl">&times;</button>
+            </div>
+            <div class="space-y-4 text-stone-600">
+                <p><strong>Angaben gemäß § 5 TMG:</strong></p>
+                <p>Monika Sadaune<br>Monis Änderungsschneiderei<br>Efeuweg 16<br>67346 Speyer</p>
+                <p><strong>Kontakt:</strong><br>Telefon: 06232 4611</p>
+                <p><strong>Verantwortlich für den Inhalt:</strong><br>Monika Sadaune</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Datenschutz Modal -->
+    <div id="datenschutzModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold serif">Datenschutzerklärung</h2>
+                <button onclick="closeModal('datenschutzModal')" class="text-3xl">&times;</button>
+            </div>
+            <div class="space-y-4 text-stone-600 text-sm">
+                <p>Diese Website dient rein der Information. Es werden keine Cookies gesetzt und keine personenbezogenen Daten über ein Formular erfasst. Ihre Daten werden nur verarbeitet, wenn Sie uns telefonisch kontaktieren.</p>
+                <p>Verantwortlich: Monika Sadaune, Efeuweg 16, 67346 Speyer.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
